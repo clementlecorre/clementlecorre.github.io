@@ -4,24 +4,138 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import resume from '../data/resume.json';
 
-const { main, work, earlier, education, certifications, skills, openSource } = resume;
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const { main, work, earlier, education, skillmessage, skills, external } = resume;
+const articles = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tiles = [
+  ...external.map((e) => ({ ...e, internal: false })),
+  ...articles.map((a) => ({
+    title: a.data.title,
+    category: a.data.category,
+    image: a.data.cover,
+    url: `/${a.id}/`,
+    internal: true,
+  })),
+];
 type SocialIcon = 'github' | 'linkedin' | 'x';
 ---
 
-<Base>
-  <section class="hero container">
-    <img class="avatar" src={main.image} alt={`Portrait de ${main.name}`} width="160" height="160" />
-    <div>
-      <p class="eyebrow">{main.role} chez {main.company} · {main.location}</p>
+<Base overlayNav>
+  <header id="home">
+    <div class="banner">
       <h1>{main.name}</h1>
-      <p class="lead">{main.tagline}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={`mailto:${main.email}`}><Icon name="mail" size={18} /> Me contacter</a>
+      <h3><span>{main.role} chez {main.company}</span>. {main.tagline}</h3>
+      <hr />
+      <ul class="social">
         {
           main.social.map((s) => (
-            <a class="btn" href={s.url} target="_blank" rel="noopener noreferrer">
-              <Icon name={s.icon as SocialIcon} size={18} /> {s.name}
+            <li>
+              <a href={s.url} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+                <Icon name={s.icon as SocialIcon} size={30} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a class="scrolldown" href="#about" aria-label="Défiler vers À propos"><Icon name="chevron-down" size={44} /></a>
+  </header>
+
+  <section id="about">
+    <div class="row about-grid">
+      <img class="profile-pic" src={main.image} alt={`Portrait de ${main.name}`} width="120" height="120" />
+      <div>
+        <h2>À propos de moi</h2>
+        <p>{main.bio}</p>
+        <h2>Contact</h2>
+        <p class="address">
+          {main.name}<br />
+          {main.location}<br />
+          <a href="#contact">{main.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="row resume-block work">
+      <div class="header-col"><h1><span>Parcours</span></h1></div>
+      <div class="main-col">
+        {
+          work.map((job) => (
+            <div class="item">
+              <h3>{job.company}</h3>
+              <p class="info">
+                {job.title}
+                <span>&bull;</span>
+                <em class="date">{job.years}</em>
+              </p>
+              <p>{job.description}</p>
+            </div>
+          ))
+        }
+        <p class="earlier">{earlier}</p>
+      </div>
+    </div>
+
+    <div class="row resume-block education">
+      <div class="header-col"><h1><span>Formation</span></h1></div>
+      <div class="main-col">
+        {
+          education.map((e) => (
+            <div class="item">
+              <h3>{e.school}</h3>
+              <p class="info">
+                {e.degree}
+                <span>&bull;</span>
+                <em class="date">{e.graduated}</em>
+              </p>
+              <p>{e.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="row resume-block skill">
+      <div class="header-col"><h1><span>Compétences</span></h1></div>
+      <div class="main-col">
+        <p>{skillmessage}</p>
+        <ul class="bars">
+          {
+            skills.map((s) => (
+              <li>
+                <em>
+                  {s.name}
+                  <small>{s.details}</small>
+                </em>
+                <span class="bar" role="meter" aria-label={s.name} aria-valuenow={s.level} aria-valuemin="0" aria-valuemax="100">
+                  <span style={`width: ${s.level}%`} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="row">
+      <h1>Jetez un coup d'œil à certains de mes projets.</h1>
+      <div class="portfolio-grid">
+        {
+          tiles.map((t) => (
+            <a
+              class="portfolio-item"
+              href={t.url}
+              {...(t.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              <img src={t.image} alt="" loading="lazy" />
+              <div class="overlay">
+                <h5>{t.title}</h5>
+                <p>{t.category}</p>
+              </div>
+              <span class="link-icon"><Icon name={t.internal ? 'link' : 'arrow-up-right'} size={20} /></span>
             </a>
           ))
         }
@@ -29,129 +143,30 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
     </div>
   </section>
 
-  <section class="container section" id="a-propos">
-    <h2>À propos</h2>
-    <p class="prose-width">{main.bio}</p>
-  </section>
-
-  <section class="container section" id="parcours">
-    <h2>Parcours</h2>
-    <ol class="timeline">
-      {
-        work.map((job) => (
-          <li>
-            <div class="timeline-head">
-              <h3>
-                {job.title} <span class="muted">· {job.company}</span>
-              </h3>
-              <p class="date">{job.years}</p>
-            </div>
-            <p>{job.description}</p>
-            {job.tags.length > 0 && (
-              <ul class="tags">
-                {job.tags.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ol>
-    <p class="muted small">{earlier}</p>
-
-    <div class="two-cols">
+  <section id="contact">
+    <div class="row contact-grid">
+      <h1><Icon name="mail" size={56} /><span>Contact</span></h1>
       <div>
-        <h3 class="subhead">Formation</h3>
-        <ul class="plain">
-          {
-            education.map((e) => (
-              <li>
-                <strong>{e.degree}</strong>
-                <span class="muted">
-                  {e.school}, {e.location} · {e.graduated}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h3 class="subhead">Certifications</h3>
-        <ul class="plain">
-          {
-            certifications.map((c) => (
-              <li>
-                <a href={c.url} target="_blank" rel="noopener noreferrer">
-                  {c.name}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <p class="lead">Une question, une mission, un retour sur un article ? Écris-moi.</p>
+        <p class="email">
+          <a href={`mailto:${main.email}`}>{main.email}</a>
+          <button type="button" class="copy" data-copy={main.email}>Copier</button>
+        </p>
       </div>
     </div>
-  </section>
-
-  <section class="container section" id="competences">
-    <h2>Compétences</h2>
-    <div class="skills">
-      {
-        skills.map((s) => (
-          <div class="skill">
-            <h3>{s.group}</h3>
-            <ul class="tags">
-              {s.items.map((i) => (
-                <li>{i}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="container section" id="projets">
-    <h2>Projets</h2>
-    <h3 class="subhead">Articles</h3>
-    <div class="cards">
-      {
-        projects.map((p) => (
-          <a class="card" href={`/${p.id}/`}>
-            <img src={p.data.cover} alt="" loading="lazy" />
-            <div class="card-body">
-              <h4>{p.data.title}</h4>
-              <p>{p.data.description}</p>
-              <ul class="tags">
-                {p.data.tags.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-
-    <h3 class="subhead">Open source</h3>
-    <div class="oss">
-      {
-        openSource.map((o) => (
-          <a class="oss-item" href={o.url} target="_blank" rel="noopener noreferrer">
-            <div>
-              <h4>{o.title}</h4>
-              <p>{o.description}</p>
-            </div>
-            <Icon name="arrow-up-right" size={18} />
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="container section contact" id="contact">
-    <h2>Contact</h2>
-    <p>Une question, une mission, un retour sur un article ? Écris-moi.</p>
-    <a class="btn btn-primary" href={`mailto:${main.email}`}><Icon name="mail" size={18} /> {main.email}</a>
   </section>
 </Base>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copié ✓';
+      } catch {
+        button.textContent = 'Copie impossible';
+      }
+      setTimeout(() => (button.textContent = 'Copier'), 2000);
+    });
+  }
+</script>

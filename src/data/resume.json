@@ -9,9 +9,21 @@
     "location": "Paris",
     "email": "clement@le-corre.eu",
     "social": [
-      { "name": "LinkedIn", "url": "https://www.linkedin.com/in/lecorre/", "icon": "linkedin" },
-      { "name": "GitHub", "url": "https://github.com/clementlecorre", "icon": "github" },
-      { "name": "X", "url": "https://x.com/clement_lecorre", "icon": "x" }
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/lecorre/",
+        "icon": "linkedin"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/clementlecorre",
+        "icon": "github"
+      },
+      {
+        "name": "X",
+        "url": "https://x.com/clement_lecorre",
+        "icon": "x"
+      }
     ]
   },
   "work": [
@@ -20,32 +32,28 @@
       "location": "Paris",
       "title": "DevOps Engineer",
       "years": "TODO – aujourd'hui",
-      "description": "Plateforme B2B e-commerce : infrastructure AWS et Kubernetes, CI/CD, observabilité et FinOps.",
-      "tags": ["AWS", "EKS", "Grafana", "Sentry", "CI/CD"]
+      "description": "Plateforme B2B e-commerce : infrastructure AWS et Kubernetes, CI/CD, observabilité et FinOps."
     },
     {
       "company": "Habx",
       "location": "Paris",
       "title": "DevOps Engineer",
       "years": "Juin 2019 – TODO",
-      "description": "Infrastructure AWS et Kubernetes, industrialisation des calculs 3D avec Argo Workflows, outillage des développeurs (bots Slack, CLI en Go).",
-      "tags": ["AWS", "EKS", "Helm", "Argo", "Go", "PostgreSQL"]
+      "description": "Infrastructure AWS et Kubernetes, industrialisation des calculs 3D avec Argo Workflows, outillage des développeurs (bots Slack, CLI en Go)."
     },
     {
       "company": "Cloud Temple",
       "location": "Nanterre",
       "title": "Ingénieur Cloud",
       "years": "Juillet 2016 – Juin 2019",
-      "description": "VMware, Docker, Cisco UCS, SAN SVC IBM, intégration continue avec GitLab et Docker. Scripting Bash, PHP, PowerShell, Go et Python.",
-      "tags": ["VMware", "Docker", "GitLab CI", "Go", "Python"]
+      "description": "VMware, Docker, Cisco UCS, SAN SVC IBM, intégration continue avec GitLab et Docker. Scripting Bash, PHP, PowerShell, Go et Python."
     },
     {
       "company": "Michelin",
       "location": "Clermont-Ferrand",
       "title": "Analyse data et support SI, pôle Afrique Inde Moyen-Orient",
       "years": "Juin 2015 – Octobre 2015",
-      "description": "Gestion des accès, analyse de données, rédaction de standards, support aux systèmes d'information, Lean Management.",
-      "tags": []
+      "description": "Gestion des accès, analyse de données, rédaction de standards, support aux systèmes d'information, Lean Management."
     }
   ],
   "earlier": "Avant 2015 : stages et jobs d'été chez Innomarket (administration système), Showroomprive.com (support SI) et T2C.",
@@ -54,53 +62,91 @@
       "school": "Supinfo International University",
       "location": "Paris",
       "degree": "Master of Science",
-      "graduated": "2018"
+      "graduated": "2018",
+      "description": "Enseignement orienté vers le fonctionnement de l'entreprise, l'entrepreneuriat et la mise en œuvre de projets complexes."
     },
     {
       "school": "Supinfo International University",
       "location": "Paris",
       "degree": "Bachelor of Science",
-      "graduated": "2016"
+      "graduated": "2016",
+      "description": "Administration d'un parc informatique en environnement hétérogène (Unix, Windows), datacenters et développement d'applications."
     },
     {
       "school": "Lycée Jean Monnet",
       "location": "Aurillac",
       "degree": "BTS Informatique et réseaux pour l'industrie et les services techniques",
-      "graduated": "2015"
-    }
-  ],
-  "certifications": [
-    {
-      "name": "AWS Certified Solutions Architect – Associate",
-      "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+      "graduated": "2015",
+      "description": "Tronc commun d'enseignements généraux et matières spécialisées en informatique et réseaux."
     }
   ],
   "skills": [
-    { "group": "Cloud", "items": ["AWS", "EKS", "S3", "CloudFront", "RDS", "SQS / SNS", "Route 53"] },
-    { "group": "Conteneurs", "items": ["Kubernetes", "Helm", "Docker", "Argo Workflows", "cert-manager"] },
-    { "group": "CI/CD", "items": ["GitHub Actions", "GitLab CI", "CircleCI", "Jenkins"] },
-    { "group": "Observabilité", "items": ["Grafana", "Prometheus", "Loki", "Sentry"] },
-    { "group": "Réseau", "items": ["Nginx", "Traefik", "HAProxy"] },
-    { "group": "Code", "items": ["Go", "Python", "Bash", "SQL"] }
+    {
+      "name": "Container Orchestration",
+      "details": "Kubernetes, Helm, Argo Workflows, Rancher",
+      "level": 90
+    },
+    {
+      "name": "Docker",
+      "details": "Build, runtime",
+      "level": 95
+    },
+    {
+      "name": "Cloud",
+      "details": "AWS : EKS, S3, CloudFront, RDS, SQS, SNS, Route 53",
+      "level": 90
+    },
+    {
+      "name": "CI/CD",
+      "details": "GitHub Actions, GitLab CI, CircleCI, Jenkins",
+      "level": 90
+    },
+    {
+      "name": "Observabilité",
+      "details": "Grafana, Prometheus, Loki, Sentry",
+      "level": 80
+    },
+    {
+      "name": "Système & réseau",
+      "details": "Nginx, Traefik, HAProxy",
+      "level": 80
+    },
+    {
+      "name": "Coding",
+      "details": "Go, Python, Bash",
+      "level": 80
+    },
+    {
+      "name": "SQL",
+      "details": "PostgreSQL, MySQL",
+      "level": 50
+    }
   ],
-  "openSource": [
+  "skillmessage": "Voici mes différentes compétences techniques.",
+  "external": [
     {
-      "title": "pg-commands",
-      "description": "Librairie Go pour piloter pg_dump et pg_restore.",
-      "url": "https://github.com/habx/pg-commands",
-      "tags": ["Go", "PostgreSQL"]
+      "title": "pg-commands : librairie Go pour pg_dump et pg_restore",
+      "category": "Golang",
+      "image": "/images/portfolio/go.jpg",
+      "url": "https://github.com/habx/pg-commands"
     },
     {
-      "title": "aws-mq-cleaner",
-      "description": "Outil Go qui supprime les files SQS et topics SNS qui ne servent plus.",
-      "url": "https://github.com/habx/aws-mq-cleaner",
-      "tags": ["Go", "AWS"]
+      "title": "aws-mq-cleaner : supprime les files SQS et topics SNS inutilisés",
+      "category": "Golang",
+      "image": "/images/portfolio/go.jpg",
+      "url": "https://github.com/habx/aws-mq-cleaner"
     },
     {
-      "title": "Popcube",
-      "description": "Messagerie open source, projet de 4e année à Supinfo.",
-      "url": "https://popcube-docs.readthedocs.io",
-      "tags": ["Go", "Chat"]
+      "title": "Popcube chat",
+      "category": "Projet de 4e année",
+      "image": "/images/portfolio/popcube.svg",
+      "url": "https://popcube-docs.readthedocs.io"
+    },
+    {
+      "title": "AWS Certified Solutions Architect – Associate",
+      "category": "Amazon Web Services",
+      "image": "/images/portfolio/aws.jpg",
+      "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
     }
   ]
 }

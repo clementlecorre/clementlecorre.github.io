@@ -3,6 +3,7 @@ title: "Scheduled & distributed Cypress tests with Argo"
 description: "Tests Cypress planifiés et distribués sur plusieurs environnements et clients avec Argo."
 cover: /images/portfolio/cypress-argo.jpg
 tags: ["Cypress", "Argo", "Testing"]
+category: "Testing"
 order: 3
 ---
 

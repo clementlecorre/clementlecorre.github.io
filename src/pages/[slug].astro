@@ -13,14 +13,9 @@ const { Content } = await render(project);
 ---
 
 <Base title={project.data.title} description={project.data.description} image={project.data.cover}>
-  <article class="container article" lang="en">
-    <a class="back" href="/#projets"><Icon name="arrow-left" size={16} /> Retour aux projets</a>
-    <header>
-      <h1>{project.data.title}</h1>
-      <ul class="tags">
-        {project.data.tags.map((t) => <li>{t}</li>)}
-      </ul>
-    </header>
+  <article class="article" lang="en">
+    <a class="back" href="/#portfolio"><Icon name="arrow-left" size={16} /> Retour aux projets</a>
+    <h1>{project.data.title}</h1>
     <div class="prose">
       <Content />
     </div>

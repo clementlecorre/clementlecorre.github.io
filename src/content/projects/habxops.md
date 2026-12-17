@@ -3,6 +3,7 @@ title: "How to automate dev tooling at Habx"
 description: "Habxops, un bot Slack en Go qui automatise les tâches récurrentes des développeurs."
 cover: /images/portfolio/go.jpg
 tags: ["Go", "Slack", "Automation"]
+category: "Golang"
 order: 4
 ---
 

@@ -3,6 +3,7 @@ title: "A tool to make GraphQL queries easily"
 description: "graphcurl, un CLI en Go pour requêter des API GraphQL depuis des workflows et scripts."
 cover: /images/portfolio/graphcurl.png
 tags: ["Go", "GraphQL", "Tooling"]
+category: "Tooling"
 order: 2
 ---
 

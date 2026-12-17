@@ -13,7 +13,7 @@ npm run build  # astro check + build statique dans dist/
 
 ## Où modifier quoi
 
-- `src/data/resume.json` : identité, parcours, formation, compétences, projets open source
+- `src/data/resume.json` : identité, parcours, formation, compétences, liens du portfolio
 - `src/content/projects/*.md` : articles (le nom du fichier donne l'URL)
 - `src/styles/global.css` : thème (clair/sombre automatique)
 - `public/images/` : images servies telles quelles
