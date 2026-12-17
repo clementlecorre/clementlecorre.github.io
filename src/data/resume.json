@@ -1,10 +1,10 @@
 {
   "main": {
     "name": "Clément Le Corre",
-    "role": "DevOps Engineer",
+    "role": "Lead Platform Engineer",
     "company": "Djust",
-    "tagline": "J'automatise l'infrastructure cloud : Kubernetes, AWS, infrastructure as code et intégration continue.",
-    "bio": "Passionné d'informatique depuis toujours, je travaille sur le cloud depuis 2016. Mon terrain de jeu : Kubernetes, AWS, l'infrastructure as code, l'observabilité et tout ce qui permet aux équipes de livrer plus vite et plus sereinement. J'aime outiller les développeurs, avec des bots, des workflows et de la CI, pour que les tâches répétitives disparaissent.",
+    "tagline": "J'automatise l'infrastructure cloud. Et maintenant, je le fais avec l'IA.",
+    "bio": "Passionné d'informatique depuis toujours, je travaille sur le cloud depuis 2016 : Kubernetes, AWS, l'infrastructure as code, l'observabilité et tout ce qui permet aux équipes de livrer plus vite et plus sereinement. Aujourd'hui, l'IA fait partie de ma boîte à outils d'ops : des agents qui investiguent les incidents, relisent les merge requests, suivent les coûts cloud et préparent le reporting, pour que les tâches répétitives disparaissent.",
     "image": "/images/profilepic.webp",
     "location": "Paris",
     "email": "clement@le-corre.eu",
@@ -24,15 +24,21 @@
         "url": "https://x.com/clement_lecorre",
         "icon": "x"
       }
+    ],
+    "highlights": [
+      "10 ans de cloud",
+      "AWS Certified",
+      "Kubernetes en prod",
+      "Agents IA au quotidien"
     ]
   },
   "work": [
     {
       "company": "Djust",
       "location": "Paris",
-      "title": "DevOps Engineer",
+      "title": "Lead Platform Engineer",
       "years": "TODO – aujourd'hui",
-      "description": "Plateforme B2B e-commerce : infrastructure AWS et Kubernetes, CI/CD, observabilité et FinOps."
+      "description": "Plateforme B2B e-commerce : je pilote l'équipe plateforme et l'infrastructure AWS et Kubernetes, la CI/CD, l'observabilité et la FinOps. Mise en place d'agents IA pour l'investigation d'incidents, la revue de MR et le suivi des coûts."
     },
     {
       "company": "Habx",
@@ -81,6 +87,11 @@
     }
   ],
   "skills": [
+    {
+      "name": "IA & agents",
+      "details": "Claude Code, agents, MCP, automatisation ops",
+      "level": 85
+    },
     {
       "name": "Container Orchestration",
       "details": "Kubernetes, Helm, Argo Workflows, Rancher",

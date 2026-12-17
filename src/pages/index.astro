@@ -24,6 +24,10 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
     <div class="banner">
       <h1>{main.name}</h1>
       <h3><span>{main.role} chez {main.company}</span>. {main.tagline}</h3>
+      <div class="cta">
+        <a class="button" href="#portfolio">Voir mes projets</a>
+        <a class="button button-ghost" href="#contact">Me contacter</a>
+      </div>
       <hr />
       <ul class="social">
         {
@@ -46,6 +50,9 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
       <div>
         <h2>À propos de moi</h2>
         <p>{main.bio}</p>
+        <ul class="highlights">
+          {main.highlights.map((h) => <li>{h}</li>)}
+        </ul>
         <h2>Contact</h2>
         <p class="address">
           {main.name}<br />
@@ -104,10 +111,11 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
           {
             skills.map((s) => (
               <li>
-                <em>
-                  {s.name}
-                  <small>{s.details}</small>
-                </em>
+                <div class="bar-label">
+                  <em>{s.name}</em>
+                  <span class="pct">{s.level}%</span>
+                </div>
+                <small>{s.details}</small>
                 <span class="bar" role="meter" aria-label={s.name} aria-valuenow={s.level} aria-valuemin="0" aria-valuemax="100">
                   <span style={`width: ${s.level}%`} />
                 </span>
@@ -130,12 +138,14 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
               href={t.url}
               {...(t.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
             >
-              <img src={t.image} alt="" loading="lazy" />
-              <div class="overlay">
-                <h5>{t.title}</h5>
-                <p>{t.category}</p>
+              <div class="thumb">
+                <img src={t.image} alt="" loading="lazy" />
+                <span class="link-icon"><Icon name={t.internal ? 'link' : 'arrow-up-right'} size={18} /></span>
               </div>
-              <span class="link-icon"><Icon name={t.internal ? 'link' : 'arrow-up-right'} size={20} /></span>
+              <div class="caption">
+                <p class="category">{t.category}</p>
+                <h5>{t.title}</h5>
+              </div>
             </a>
           ))
         }
