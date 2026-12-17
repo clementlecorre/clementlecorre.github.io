@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import resume from '../data/resume.json';
+
+const { main, work, earlier, education, skillmessage, skills, external } = resume;
+const articles = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tiles = [
+  ...external.map((e) => ({ ...e, internal: false })),
+  ...articles.map((a) => ({
+    title: a.data.title,
+    category: a.data.category,
+    image: a.data.cover,
+    url: `/${a.id}/`,
+    internal: true,
+  })),
+];
+type SocialIcon = 'github' | 'linkedin' | 'x';
+---
+
+<Base overlayNav>
+  <header id="home">
+    <div class="banner">
+      <h1>{main.name}</h1>
+      <h3><span>{main.role} chez {main.company}</span>. {main.tagline}</h3>
+      <div class="cta">
+        <a class="button" href="#portfolio">Voir mes projets</a>
+        <a class="button button-ghost" href="#contact">Me contacter</a>
+      </div>
+      <hr />
+      <ul class="social">
+        {
+          main.social.map((s) => (
+            <li>
+              <a href={s.url} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+                <Icon name={s.icon as SocialIcon} size={30} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a class="scrolldown" href="#about" aria-label="Défiler vers À propos"><Icon name="chevron-down" size={44} /></a>
+  </header>
+
+  <section id="about">
+    <div class="row about-grid">
+      <img class="profile-pic" src={main.image} alt={`Portrait de ${main.name}`} width="120" height="120" />
+      <div>
+        <h2>À propos de moi</h2>
+        <p>{main.bio}</p>
+        <ul class="highlights">
+          {main.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="row resume-block work">
+      <div class="header-col"><h1><span>Parcours</span></h1></div>
+      <div class="main-col">
+        {
+          work.map((job) => (
+            <div class="item">
+              <h3>{job.company}</h3>
+              <p class="info">
+                {job.title}
+                <span>&bull;</span>
+                <em class="date">{job.years}</em>
+              </p>
+              <p>{job.description}</p>
+            </div>
+          ))
+        }
+        <p class="earlier">{earlier}</p>
+      </div>
+    </div>
+
+    <div class="row resume-block education">
+      <div class="header-col"><h1><span>Formation</span></h1></div>
+      <div class="main-col">
+        {
+          education.map((e) => (
+            <div class="item">
+              <h3>{e.school}</h3>
+              <p class="info">
+                {e.degree}
+                <span>&bull;</span>
+                <em class="date">{e.graduated}</em>
+              </p>
+              <p>{e.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="row resume-block skill">
+      <div class="header-col"><h1><span>Compétences</span></h1></div>
+      <div class="main-col">
+        <p>{skillmessage}</p>
+        <div class="skill-groups">
+          {
+            skills.map((s) => (
+              <div class="skill-group">
+                <h4>
+                  <span class="skill-icon" aria-hidden="true">{s.icon}</span>
+                  {s.group}
+                </h4>
+                <ul class="chips">
+                  {s.items.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="row">
+      <h1>Jetez un coup d'œil à certains de mes projets.</h1>
+      <div class="portfolio-grid">
+        {
+          tiles.map((t) => (
+            <a
+              class="portfolio-item"
+              href={t.url}
+              {...(t.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              <div class="thumb">
+                <img src={t.image} alt="" loading="lazy" />
+                <span class="link-icon"><Icon name={t.internal ? 'link' : 'arrow-up-right'} size={18} /></span>
+              </div>
+              <div class="caption">
+                <p class="category">{t.category}</p>
+                <h5>{t.title}</h5>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="row contact-grid">
+      <h1><Icon name="mail" size={56} /><span>Contact</span></h1>
+      <div>
+        <p class="lead">Une question, une mission, un retour sur un article ? Écris-moi.</p>
+        <p class="email">
+          <a href={`mailto:${main.email}`}>{main.email}</a>
+          <button type="button" class="copy" data-copy={main.email}>Copier</button>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copié ✓';
+      } catch {
+        button.textContent = 'Copie impossible';
+      }
+      setTimeout(() => (button.textContent = 'Copier'), 2000);
+    });
+  }
+</script>
