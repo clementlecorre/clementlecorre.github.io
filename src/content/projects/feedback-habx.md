@@ -1,9 +1,9 @@
 ---
-title: "Argo feedback after 2 years at Habx"
+title: "Argo Workflows feedback after 2 years at Habx"
 description: "Retour d'expérience sur deux ans d'Argo Workflows en production."
 cover: /images/portfolio/argo.png
 tags: ["Argo", "Kubernetes", "PostgreSQL"]
-category: "Argo"
+category: "Argo Workflows"
 order: 5
 ---
 

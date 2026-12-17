@@ -3,7 +3,7 @@ title: "How to industrialize 3D calculations at Habx"
 description: "Rendus d'appartements avec Blender et Argo sur des machines AWS, à grande échelle."
 cover: /images/portfolio/bake-argo-blender.jpg
 tags: ["Argo", "Blender", "AWS", "Kubernetes"]
-category: "Argo"
+category: "Argo Workflows"
 order: 1
 ---
 
