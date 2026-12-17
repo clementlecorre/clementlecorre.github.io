@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import resume from '../data/resume.json';
+
+const { main, work, earlier, education, certifications, skills, openSource } = resume;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+type SocialIcon = 'github' | 'linkedin' | 'x';
+---
+
+<Base>
+  <section class="hero container">
+    <img class="avatar" src={main.image} alt={`Portrait de ${main.name}`} width="160" height="160" />
+    <div>
+      <p class="eyebrow">{main.role} chez {main.company} · {main.location}</p>
+      <h1>{main.name}</h1>
+      <p class="lead">{main.tagline}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${main.email}`}><Icon name="mail" size={18} /> Me contacter</a>
+        {
+          main.social.map((s) => (
+            <a class="btn" href={s.url} target="_blank" rel="noopener noreferrer">
+              <Icon name={s.icon as SocialIcon} size={18} /> {s.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="a-propos">
+    <h2>À propos</h2>
+    <p class="prose-width">{main.bio}</p>
+  </section>
+
+  <section class="container section" id="parcours">
+    <h2>Parcours</h2>
+    <ol class="timeline">
+      {
+        work.map((job) => (
+          <li>
+            <div class="timeline-head">
+              <h3>
+                {job.title} <span class="muted">· {job.company}</span>
+              </h3>
+              <p class="date">{job.years}</p>
+            </div>
+            <p>{job.description}</p>
+            {job.tags.length > 0 && (
+              <ul class="tags">
+                {job.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="muted small">{earlier}</p>
+
+    <div class="two-cols">
+      <div>
+        <h3 class="subhead">Formation</h3>
+        <ul class="plain">
+          {
+            education.map((e) => (
+              <li>
+                <strong>{e.degree}</strong>
+                <span class="muted">
+                  {e.school}, {e.location} · {e.graduated}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="subhead">Certifications</h3>
+        <ul class="plain">
+          {
+            certifications.map((c) => (
+              <li>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                  {c.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="competences">
+    <h2>Compétences</h2>
+    <div class="skills">
+      {
+        skills.map((s) => (
+          <div class="skill">
+            <h3>{s.group}</h3>
+            <ul class="tags">
+              {s.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section" id="projets">
+    <h2>Projets</h2>
+    <h3 class="subhead">Articles</h3>
+    <div class="cards">
+      {
+        projects.map((p) => (
+          <a class="card" href={`/${p.id}/`}>
+            <img src={p.data.cover} alt="" loading="lazy" />
+            <div class="card-body">
+              <h4>{p.data.title}</h4>
+              <p>{p.data.description}</p>
+              <ul class="tags">
+                {p.data.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <h3 class="subhead">Open source</h3>
+    <div class="oss">
+      {
+        openSource.map((o) => (
+          <a class="oss-item" href={o.url} target="_blank" rel="noopener noreferrer">
+            <div>
+              <h4>{o.title}</h4>
+              <p>{o.description}</p>
+            </div>
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section contact" id="contact">
+    <h2>Contact</h2>
+    <p>Une question, une mission, un retour sur un article ? Écris-moi.</p>
+    <a class="btn btn-primary" href={`mailto:${main.email}`}><Icon name="mail" size={18} /> {main.email}</a>
+  </section>
+</Base>

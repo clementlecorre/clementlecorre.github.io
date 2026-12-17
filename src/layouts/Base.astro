@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import resume from '../data/resume.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  lang?: string;
+}
+
+const { main } = resume;
+const {
+  title,
+  description = `${main.name}, ${main.role} chez ${main.company}. ${main.tagline}`,
+  image = main.image,
+  lang = 'fr',
+} = Astro.props;
+const fullTitle = title ? `${title} · ${main.name}` : `${main.name} · ${main.role}`;
+const ogImage = new URL(image, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="/" class="brand">{main.name}</a>
+        <nav aria-label="Navigation principale">
+          <a href="/#parcours">Parcours</a>
+          <a href="/#competences">Compétences</a>
+          <a href="/#projets">Projets</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer">
+        <p>© {year} {main.name}</p>
+        <ul class="socials">
+          {
+            main.social.map((s) => (
+              <li>
+                <a href={s.url} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+                  <Icon name={s.icon as 'github' | 'linkedin' | 'x'} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
