@@ -88,52 +88,73 @@
   ],
   "skills": [
     {
-      "name": "IA & agents",
-      "details": "Claude Code, agents, MCP, automatisation ops",
-      "level": 85
+      "group": "IA & agents",
+      "icon": "✦",
+      "items": [
+        "Claude Code",
+        "Agents",
+        "MCP",
+        "Automatisation ops"
+      ]
     },
     {
-      "name": "Container Orchestration",
-      "details": "Kubernetes, Helm, Argo Workflows, Rancher",
-      "level": 90
+      "group": "Cloud",
+      "icon": "☁",
+      "items": [
+        "AWS",
+        "EKS",
+        "S3",
+        "CloudFront",
+        "RDS",
+        "SQS / SNS",
+        "Route 53"
+      ]
     },
     {
-      "name": "Docker",
-      "details": "Build, runtime",
-      "level": 95
+      "group": "Conteneurs",
+      "icon": "⬢",
+      "items": [
+        "Kubernetes",
+        "Helm",
+        "Docker",
+        "Argo Workflows",
+        "cert-manager"
+      ]
     },
     {
-      "name": "Cloud",
-      "details": "AWS : EKS, S3, CloudFront, RDS, SQS, SNS, Route 53",
-      "level": 90
+      "group": "CI/CD",
+      "icon": "↻",
+      "items": [
+        "GitHub Actions",
+        "GitLab CI",
+        "CircleCI",
+        "Jenkins"
+      ]
     },
     {
-      "name": "CI/CD",
-      "details": "GitHub Actions, GitLab CI, CircleCI, Jenkins",
-      "level": 90
+      "group": "Observabilité",
+      "icon": "◉",
+      "items": [
+        "Grafana",
+        "Prometheus",
+        "Loki",
+        "Sentry"
+      ]
     },
     {
-      "name": "Observabilité",
-      "details": "Grafana, Prometheus, Loki, Sentry",
-      "level": 80
-    },
-    {
-      "name": "Système & réseau",
-      "details": "Nginx, Traefik, HAProxy",
-      "level": 80
-    },
-    {
-      "name": "Coding",
-      "details": "Go, Python, Bash",
-      "level": 80
-    },
-    {
-      "name": "SQL",
-      "details": "PostgreSQL, MySQL",
-      "level": 50
+      "group": "Code & data",
+      "icon": "</>",
+      "items": [
+        "Go",
+        "Python",
+        "Bash",
+        "PostgreSQL",
+        "Nginx",
+        "Traefik"
+      ]
     }
   ],
-  "skillmessage": "Voici mes différentes compétences techniques.",
+  "skillmessage": "Les outils avec lesquels je travaille au quotidien.",
   "external": [
     {
       "title": "pg-commands : librairie Go pour pg_dump et pg_restore",

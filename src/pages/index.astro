@@ -107,22 +107,23 @@ type SocialIcon = 'github' | 'linkedin' | 'x';
       <div class="header-col"><h1><span>Compétences</span></h1></div>
       <div class="main-col">
         <p>{skillmessage}</p>
-        <ul class="bars">
+        <div class="skill-groups">
           {
             skills.map((s) => (
-              <li>
-                <div class="bar-label">
-                  <em>{s.name}</em>
-                  <span class="pct">{s.level}%</span>
-                </div>
-                <small>{s.details}</small>
-                <span class="bar" role="meter" aria-label={s.name} aria-valuenow={s.level} aria-valuemin="0" aria-valuemax="100">
-                  <span style={`width: ${s.level}%`} />
-                </span>
-              </li>
+              <div class="skill-group">
+                <h4>
+                  <span class="skill-icon" aria-hidden="true">{s.icon}</span>
+                  {s.group}
+                </h4>
+                <ul class="chips">
+                  {s.items.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
             ))
           }
-        </ul>
+        </div>
       </div>
     </div>
   </section>
