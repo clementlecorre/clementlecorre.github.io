@@ -38,14 +38,14 @@
       "company": "Djust",
       "location": "Paris",
       "title": "Lead Platform Engineer",
-      "years": "TODO – aujourd'hui",
+      "years": "2023 – aujourd'hui",
       "description": "Plateforme B2B e-commerce : je pilote l'équipe plateforme et l'infrastructure AWS et Kubernetes, la CI/CD, l'observabilité et la FinOps. Mise en place d'agents IA pour l'investigation d'incidents, la revue de MR et le suivi des coûts."
     },
     {
       "company": "Habx",
       "location": "Paris",
-      "title": "DevOps Engineer",
-      "years": "Juin 2019 – TODO",
+      "title": "Senior DevOps Engineer",
+      "years": "Juin 2019 – Mai 2023",
       "description": "Infrastructure AWS et Kubernetes, industrialisation des calculs 3D avec Argo Workflows, outillage des développeurs (bots Slack, CLI en Go)."
     },
     {
