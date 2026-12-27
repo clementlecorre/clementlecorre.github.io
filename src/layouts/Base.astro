@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import resume from '../data/resume.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  lang?: string;
+  /** Home page: the nav sits transparent over the header photo until you scroll. */
+  overlayNav?: boolean;
+}
+
+const { main } = resume;
+const {
+  title,
+  description = `${main.name}, ${main.role} chez ${main.company}. ${main.tagline}`,
+  image = main.image,
+  lang = 'fr',
+  overlayNav = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${main.name}` : main.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+type SocialIcon = 'github' | 'linkedin' | 'x';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href="/fonts/OpenSans-Bold.woff" as="font" type="font/woff" crossorigin />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <nav id="nav-wrap" class:list={[{ opaque: !overlayNav }]} aria-label="Navigation principale">
+      <ul id="nav">
+        <li><a href="/#home">Home</a></li>
+        <li><a href="/#about">À propos</a></li>
+        <li><a href="/#resume">Parcours</a></li>
+        <li><a href="/#portfolio">Projets</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <ul class="social-links">
+        {
+          main.social.map((s) => (
+            <li>
+              <a href={s.url} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+                <Icon name={s.icon as SocialIcon} size={26} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="copyright">© {year} {main.name}</p>
+      <a id="go-top" href="#main" title="Retour en haut"><Icon name="chevron-up" size={24} /></a>
+    </footer>
+
+    <script>
+      // Nav goes opaque once the header photo has scrolled away, and the
+      // current section is highlighted. Progressive enhancement only.
+      const nav = document.getElementById('nav-wrap');
+      const header = document.getElementById('home');
+      if (nav && header) {
+        const onScroll = () => {
+          nav.classList.toggle('opaque', window.scrollY > header.offsetHeight - nav.offsetHeight);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const links = new Map(
+          [...nav.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a.parentElement]),
+        );
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              links.forEach((li) => li?.classList.remove('current'));
+              links.get(entry.target.id)?.classList.add('current');
+            }
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        links.forEach((_, id) => {
+          const section = document.getElementById(id);
+          if (section) observer.observe(section);
+        });
+      }
+    </script>
+  </body>
+</html>
